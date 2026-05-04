@@ -8,10 +8,9 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Inicializa o banco ao subir a aplicação
+
 init_db()
 
-# Registra as rotas de produtos
 app.include_router(produto_router)
 
 

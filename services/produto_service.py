@@ -37,7 +37,7 @@ def buscar_por_id(produto_id: int) -> dict:
 
 
 def atualizar_produto(produto_id: int, dados: ProdutoUpdate) -> dict:
-    buscar_por_id(produto_id)  # garante que existe (404 se não)
+    buscar_por_id(produto_id)  
 
     if dados.preco is not None and dados.preco < 0:
         raise HTTPException(
@@ -55,6 +55,6 @@ def atualizar_produto(produto_id: int, dados: ProdutoUpdate) -> dict:
 
 
 def deletar_produto(produto_id: int) -> dict:
-    buscar_por_id(produto_id)  # 404 se não existir
+    buscar_por_id(produto_id)  
     repo.deletar_produto(produto_id)
     return {"mensagem": f"Produto {produto_id} deletado com sucesso."}

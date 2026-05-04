@@ -6,7 +6,7 @@ DB_PATH = "produtos.db"
 def get_connection():
     """Abre e retorna uma conexão com o banco SQLite."""
     conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row  # acesso por nome de coluna
+    conn.row_factory = sqlite3.Row 
     return conn
 
 
